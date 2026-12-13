@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>موقع دروس فريق همم</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f4efe3;--fg:#0f2a24;--card:#e6dfcc;--gold:#b8801a;--muted:#4d5f5a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2a24;--fg:#f4efe3;--card:#17403a;--gold:#d9a441;--muted:#b5c2bd}}
+:root[data-theme="dark"]{--bg:#0f2a24;--fg:#f4efe3;--card:#17403a;--gold:#d9a441;--muted:#b5c2bd}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font-family:'Cairo',Tahoma,sans-serif;line-height:1.6}
+#home{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+#home h1{font-size:2.2rem;margin:0 0 4px;color:var(--gold);font-weight:800}
+.sub{margin:0 0 32px;color:var(--muted)}
+.lc{display:block;background:var(--card);border-radius:20px;padding:22px 24px;margin-bottom:16px;color:inherit;text-decoration:none}
+.lc h2{margin:0 0 6px;font-size:1.4rem}.meta{color:var(--muted);margin:0 0 14px}
+.btn{display:inline-block;background:var(--gold);color:#0f2a24;font-weight:800;padding:8px 22px;border-radius:999px}
+.soon{opacity:.6;border:2px dashed var(--muted);background:transparent}
+#show{display:none;position:fixed;inset:0;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#stage{--u:min(1vw,1.7778vh);position:absolute;left:50%;top:50%;width:calc(var(--u)*100);height:calc(var(--u)*56.25);transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:center;gap:2.3u;gap:calc(var(--u)*2.3);padding:0 calc(var(--u)*6.7);box-sizing:border-box;font-size:calc(var(--u)*2.3)}
+#stage.dk{color:#f4efe3}#stage.lt{color:#0f2a24}
+#stage h1{font-size:calc(var(--u)*7.3);font-weight:800;line-height:1.1;margin:0;color:#d9a441}
+#stage h2{font-size:calc(var(--u)*4.6);font-weight:800;line-height:1.15;margin:0}
+#stage h3{font-size:calc(var(--u)*2.7);font-weight:800;line-height:1.2;margin:0}
+#stage p{margin:0;line-height:1.5;font-size:calc(var(--u)*2.3)}
+#stage .big{font-size:calc(var(--u)*3.3);font-weight:600}
+#stage .gold{color:#d9a441}#stage.lt .gold{color:#a8720f}
+#stage .ay{font-weight:600;color:#d9a441;font-size:calc(var(--u)*2.2)}#stage.lt .ay{color:#a8720f}
+#stage .ft{font-size:calc(var(--u)*1.6);opacity:.8}
+.cs{display:flex;gap:calc(var(--u)*1.7)}
+.c{flex:1;padding:calc(var(--u)*2);border-radius:calc(var(--u)*1.5);display:flex;flex-direction:column;gap:calc(var(--u)*.8);background:#17403a}
+.lt .c{background:#e6dfcc}.c.hl{background:#d9a441!important;color:#0f2a24}
+.r{opacity:0;transition:opacity .4s}.r.on{opacity:1}
+#ctl{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;direction:ltr;opacity:.45}
+#ctl button{background:#000a;color:#fff;border:0;border-radius:999px;min-width:40px;height:40px;font:600 16px Cairo,sans-serif}
+</style>
+</head>
+<body>
+<div id="home">
+<h1>دروس فريق همم</h1>
+<p class="sub">اضغط على الدرس ليفتح بملء الشاشة</p>
+<a class="lc" href="#rajab"><h2>شهر رجب والأشهر الحرم</h2><p class="meta">١٥ شريحة · نحو ١٥ دقيقة</p><span class="btn">ابدأ الدرس</span></a>
+<div class="lc soon"><h2>الدرس القادم</h2><p class="meta" style="margin:0">يُضاف هنا قريباً</p></div>
+</div>
+<div id="show"><div id="stage"></div>
+<div id="ctl"><button id="bx">☰</button><button id="bp">›</button><button id="bc"></button><button id="bn">‹</button></div></div>
+<script>
+const H=t=>`<h2>${t}</h2>`,B=(t,c='',r='')=>`<p class="big ${c} ${r}">${t}</p>`,P=t=>`<p>${t}</p>`,A=t=>`<p class="ay">${t}</p>`,F=t=>`<p class="ft">${t}</p>`;
+const C=a=>`<div class="cs">${a.map(x=>`<div class="c r ${x[2]||''}"><h3>${x[0]}</h3>${x[1]?`<p>${x[1]}</p>`:''}</div>`).join('')}</div>`;
+const Q=(n,t,a,s)=>[s,H(`مسابقة همم · ${n} من ٥`)+B(t)+B(a,'gold','r')];
+const S=[
+['dk',`<h1>شهر رجب</h1>`+B('درس سريع مع فريق همم')],
+['lt',H('ديننا دين كامل وشامل')+C([['بيان لكل شيء','﴿تِبْيَانًا لِكُلِّ شَيْءٍ﴾ [النحل: ٨٩]'],['كامل','﴿الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ﴾ [المائدة: ٣]'],['محفوظ','﴿وَإِنَّا لَهُ لَحَافِظُونَ﴾ [الحجر: ٩]']])+B('حتى الزمن والشهور بيّنها لنا','gold')],
+['dk',H('كيف نعرف الشهور؟')+B('بالقمر: يظهر الهلال فيبدأ الشهر')+A('﴿يَسْأَلُونَكَ عَنِ الْأَهِلَّةِ ۖ قُلْ هِيَ مَوَاقِيتُ لِلنَّاسِ وَالْحَجِّ﴾ [البقرة: ١٨٩]')+P('والشهور الهجرية اثنا عشر شهراً، ومنها أربعة حُرُم')],
+['lt',H('سؤال سريع')+B('كم عدد الأشهر الحرم؟ وهل تعرفونها؟')+B('أربعة أشهر، وهذا الشهر واحد منها','gold','r')],
+['dk',H('الأشهر الحرم الأربعة')+C([['ذو القعدة'],['ذو الحجة'],['المحرم'],['رجب','','hl']])+F('ثلاثة متتابعة، ورجب منفرد بين جمادى وشعبان')+A('﴿مِنْهَا أَرْبَعَةٌ حُرُمٌ ۚ ذَٰلِكَ الدِّينُ الْقَيِّمُ ۚ فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ﴾ [التوبة: ٣٦]')],
+['lt',H('من يوم خلق الله السماوات والأرض')+B('الأشهر الحرم ليست شيئاً جديداً، بل حكم قديم منذ بداية الخلق')+A('﴿إِنَّ عِدَّةَ الشُّهُورِ عِنْدَ اللَّهِ اثْنَا عَشَرَ شَهْرًا فِي كِتَابِ اللَّهِ يَوْمَ خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ مِنْهَا أَرْبَعَةٌ حُرُمٌ﴾ [التوبة: ٣٦]')],
+['dk',H('وأكدها النبي ﷺ في حجة الوداع')+A('«إِنَّ الزَّمَانَ قَدِ اسْتَدَارَ كَهَيْئَتِهِ يَوْمَ خَلَقَ اللَّهُ السَّمَاوَاتِ وَالْأَرْضَ، السَّنَةُ اثْنَا عَشَرَ شَهْرًا، مِنْهَا أَرْبَعَةٌ حُرُمٌ، ثَلَاثَةٌ مُتَوَالِيَاتٌ: ذُو الْقَعْدَةِ وَذُو الْحِجَّةِ وَالْمُحَرَّمُ، وَرَجَبُ مُضَرَ الَّذِي بَيْنَ جُمَادَى وَشَعْبَانَ»')+F('رواه البخاري ومسلم')],
+['lt',H('ليش سُمّيت حُرُماً؟')+C([['تعظيم من الله','جعل لها مكانة خاصة'],['الذنب فيها أعظم','فنحذر الظلم وأذية الناس'],['والأجر فيها أعظم','فنستغل الخير والطاعة']])+F('جاء معنى ذلك عن ابن عباس رضي الله عنهما في تفسير الآية')],
+['dk',H('وش نسوي في رجب؟')+C([['نبتعد عن الظلم','للنفس وللناس'],['نكثر من الطاعات','صلاة، قرآن، صدقة، تطوع'],['نتدرب لرمضان','رجب ثم شعبان ثم رمضان']])+F('تنبيه: لم يثبت دليل صحيح بتخصيص رجب بصلاة أو صيام معيّن، فنعظّمه بالطاعة العامة.')],
+Q('١','أي الأشهر الحرم منفرد وليس متتابعاً مع الباقي؟','رجب','dk'),
+Q('٢','في أي سورة جاء ذكر الأشهر الحرم؟','سورة التوبة، الآية ٣٦','lt'),
+Q('٣','ما الشهر الذي يأتي بعد رجب مباشرة؟','شعبان، ثم رمضان','dk'),
+Q('٤','في أي خطبة ذكر النبي ﷺ رجب بالاسم؟','خطبة حجة الوداع','lt'),
+Q('٥','هل الذنب في الأشهر الحرم أخف أم أعظم؟','أعظم، وكذلك الأجر على العمل الصالح','dk'),
+['lt',H('تحدي همم')+B('اختر عادة وحدة صغيرة وثبّت عليها طوال الشهر')+P('ورد قرآن يومي، صدقة بسيطة، مبادرة تطوعية، أو ترك عادة سيئة')+B('وش عادتك؟','gold')]
+].map(x=>Array.isArray(x[1])?[x[0],x[1][1]]:x);
+const $=id=>document.getElementById(id),st=$('stage'),sh=$('show'),hm=$('home');
+const ar=n=>n.toLocaleString('ar-EG');
+let i=0;
+function draw(back){const s=S[i];st.className=s[0];st.innerHTML=s[1];sh.style.background=s[0]=='dk'?'#0f2a24':'#f4efe3';
+ if(back)st.querySelectorAll('.r').forEach(e=>e.classList.add('on'));$('bc').textContent=ar(i+1)+'/'+ar(S.length)}
+function nx(){const r=st.querySelector('.r:not(.on)');if(r){r.classList.add('on');return}if(i<S.length-1){i++;draw(0)}}
+function pv(){if(i>0){i--;draw(1)}}
+function route(){const on=location.hash=='#rajab';sh.style.display=on?'block':'none';hm.style.display=on?'none':'block';if(on){i=0;draw(0)}}
+sh.addEventListener('click',e=>{if(!e.target.closest('#ctl'))nx()});
+$('bn').onclick=nx;$('bp').onclick=pv;$('bx').onclick=()=>{location.hash=''};
+document.addEventListener('keydown',e=>{if(sh.style.display!='block')return;if(['ArrowLeft',' ','Enter'].includes(e.key))nx();if(e.key=='ArrowRight')pv()});
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
