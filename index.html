@@ -33,6 +33,8 @@ body{background:var(--bg);color:var(--fg);font-family:'Cairo',Tahoma,sans-serif;
 .c{flex:1;padding:calc(var(--u)*2);border-radius:calc(var(--u)*1.5);display:flex;flex-direction:column;gap:calc(var(--u)*.8);background:#17403a}
 .lt .c{background:#e6dfcc}.c.hl{background:#d9a441!important;color:#0f2a24}
 .r{opacity:0;transition:opacity .4s}.r.on{opacity:1}
+.mg circle{fill:#17403a;stroke:#3d6a62;stroke-width:1}.mg text{fill:#f4efe3;font-weight:800;font-size:15px}.mg.on circle{fill:#d9a441;stroke:#d9a441}.mg.on text{fill:#0f2a24}
+.rg{fill:none;stroke:#d9a441;stroke-width:2;animation:pl 2s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pl{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
 #ctl{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;direction:ltr;opacity:.45}
 #ctl button{background:#000a;color:#fff;border:0;border-radius:999px;min-width:40px;height:40px;font:600 16px Cairo,sans-serif}
 </style>
@@ -41,7 +43,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Cairo',Tahoma,sans-serif;
 <div id="home">
 <h1>دروس فريق همم</h1>
 <p class="sub">اضغط على الدرس ليفتح بملء الشاشة</p>
-<a class="lc" href="#rajab"><h2>شهر رجب والأشهر الحرم</h2><p class="meta">١٥ شريحة · نحو ١٥ دقيقة</p><span class="btn">ابدأ الدرس</span></a>
+<a class="lc" href="#rajab"><h2>شهر رجب والأشهر الحرم</h2><p class="meta">١٨ شريحة · نحو ١٨ دقيقة</p><span class="btn">ابدأ الدرس</span></a>
 <div class="lc soon"><h2>الدرس القادم</h2><p class="meta" style="margin:0">يُضاف هنا قريباً</p></div>
 </div>
 <div id="show"><div id="stage"></div>
@@ -54,12 +56,15 @@ const S=[
 ['dk',`<h1>شهر رجب</h1>`+B('درس سريع مع فريق همم')],
 ['lt',H('ديننا دين كامل وشامل')+C([['بيان لكل شيء','﴿تِبْيَانًا لِكُلِّ شَيْءٍ﴾ [النحل: ٨٩]'],['كامل','﴿الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ﴾ [المائدة: ٣]'],['محفوظ','﴿وَإِنَّا لَهُ لَحَافِظُونَ﴾ [الحجر: ٩]']])+B('حتى الزمن والشهور بيّنها لنا','gold')],
 ['dk',H('كيف نعرف الشهور؟')+B('بالقمر: يظهر الهلال فيبدأ الشهر')+A('﴿يَسْأَلُونَكَ عَنِ الْأَهِلَّةِ ۖ قُلْ هِيَ مَوَاقِيتُ لِلنَّاسِ وَالْحَجِّ﴾ [البقرة: ١٨٩]')+P('والشهور الهجرية اثنا عشر شهراً، ومنها أربعة حُرُم')],
+['dk',H('الهلال يبدأ الشهر')+`<svg id="hl" viewBox="0 0 380 340" style="height:calc(var(--u)*38);display:block;margin:0 auto"><circle cx="190" cy="140" r="80" fill="#d9a441"/><circle id="hc" cx="190" cy="140" r="80" fill="#0f2a24"/><circle cx="190" cy="140" r="80" fill="none" stroke="#3d6a62" stroke-width="1.5"/><text id="hd" x="190" y="276" text-anchor="middle" fill="#f4efe3" style="font-size:26px;font-weight:800">اليوم ١</text><text x="190" y="314" text-anchor="middle" fill="#b5c2bd" style="font-size:15px">يظهر الهلال فيبدأ الشهر الجديد</text></svg>`,hlInit],
 ['lt',H('سؤال سريع')+B('كم عدد الأشهر الحرم؟ وهل تعرفونها؟')+B('أربعة أشهر، وهذا الشهر واحد منها','gold','r')],
+['dk',H('الأشهر الاثنا عشر')+`<svg id="mc" viewBox="0 0 380 340" style="height:calc(var(--u)*38);display:block;margin:0 auto"><circle cx="190" cy="170" r="120" fill="none" stroke="#3d6a62" stroke-width="1" stroke-dasharray="3 5"/><text id="mn" x="190" y="168" text-anchor="middle" fill="#f4efe3" style="font-size:20px;font-weight:800">١٢ شهراً</text><text id="ms" x="190" y="196" text-anchor="middle" fill="#b5c2bd" style="font-size:13px">كم منها حرام؟</text><g id="mgs"></g></svg>`,mcInit],
 ['dk',H('الأشهر الحرم الأربعة')+C([['ذو القعدة'],['ذو الحجة'],['المحرم'],['رجب','','hl']])+F('ثلاثة متتابعة، ورجب منفرد بين جمادى وشعبان')+A('﴿مِنْهَا أَرْبَعَةٌ حُرُمٌ ۚ ذَٰلِكَ الدِّينُ الْقَيِّمُ ۚ فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ﴾ [التوبة: ٣٦]')],
 ['lt',H('من يوم خلق الله السماوات والأرض')+B('الأشهر الحرم ليست شيئاً جديداً، بل حكم قديم منذ بداية الخلق')+A('﴿إِنَّ عِدَّةَ الشُّهُورِ عِنْدَ اللَّهِ اثْنَا عَشَرَ شَهْرًا فِي كِتَابِ اللَّهِ يَوْمَ خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ مِنْهَا أَرْبَعَةٌ حُرُمٌ﴾ [التوبة: ٣٦]')],
 ['dk',H('وأكدها النبي ﷺ في حجة الوداع')+A('«إِنَّ الزَّمَانَ قَدِ اسْتَدَارَ كَهَيْئَتِهِ يَوْمَ خَلَقَ اللَّهُ السَّمَاوَاتِ وَالْأَرْضَ، السَّنَةُ اثْنَا عَشَرَ شَهْرًا، مِنْهَا أَرْبَعَةٌ حُرُمٌ، ثَلَاثَةٌ مُتَوَالِيَاتٌ: ذُو الْقَعْدَةِ وَذُو الْحِجَّةِ وَالْمُحَرَّمُ، وَرَجَبُ مُضَرَ الَّذِي بَيْنَ جُمَادَى وَشَعْبَانَ»')+F('رواه البخاري ومسلم')],
 ['lt',H('ليش سُمّيت حُرُماً؟')+C([['تعظيم من الله','جعل لها مكانة خاصة'],['الذنب فيها أعظم','فنحذر الظلم وأذية الناس'],['والأجر فيها أعظم','فنستغل الخير والطاعة']])+F('جاء معنى ذلك عن ابن عباس رضي الله عنهما في تفسير الآية')],
 ['dk',H('وش نسوي في رجب؟')+C([['نبتعد عن الظلم','للنفس وللناس'],['نكثر من الطاعات','صلاة، قرآن، صدقة، تطوع'],['نتدرب لرمضان','رجب ثم شعبان ثم رمضان']])+F('تنبيه: لم يثبت دليل صحيح بتخصيص رجب بصلاة أو صيام معيّن، فنعظّمه بالطاعة العامة.')],
+['dk',H('رجب بداية التدريب')+`<svg id="tl" viewBox="0 0 600 200" style="height:calc(var(--u)*26);display:block;margin:0 auto"><line x1="500" y1="90" x2="100" y2="90" stroke="#3d6a62" stroke-width="6"/><line id="tp" x1="500" y1="90" x2="100" y2="90" stroke="#d9a441" stroke-width="6" stroke-dasharray="400" stroke-dashoffset="400" style="transition:stroke-dashoffset 6s linear"/><g class="mg" id="t0"><circle cx="500" cy="90" r="24"/></g><g class="mg" id="t1"><circle cx="300" cy="90" r="24"/></g><g class="mg" id="t2"><circle cx="100" cy="90" r="24"/></g><g fill="#f4efe3" text-anchor="middle" style="font-weight:800"><text x="500" y="152" style="font-size:24px">رجب</text><text x="300" y="152" style="font-size:24px">شعبان</text><text x="100" y="152" style="font-size:24px">رمضان</text></g><g fill="#b5c2bd" text-anchor="middle" style="font-size:17px"><text x="500" y="182">نبدأ العادة</text><text x="300" y="182">نثبّتها</text><text x="100" y="182">نستقبل رمضان</text></g></svg>`,tlInit],
 Q('١','أي الأشهر الحرم منفرد وليس متتابعاً مع الباقي؟','رجب','dk'),
 Q('٢','في أي سورة جاء ذكر الأشهر الحرم؟','سورة التوبة، الآية ٣٦','lt'),
 Q('٣','ما الشهر الذي يأتي بعد رجب مباشرة؟','شعبان، ثم رمضان','dk'),
@@ -70,7 +75,14 @@ Q('٥','هل الذنب في الأشهر الحرم أخف أم أعظم؟','أ
 const $=id=>document.getElementById(id),st=$('stage'),sh=$('show'),hm=$('home');
 const ar=n=>n.toLocaleString('ar-EG');
 let i=0;
-function draw(back){const s=S[i];st.className=s[0];st.innerHTML=s[1];sh.style.background=s[0]=='dk'?'#0f2a24':'#f4efe3';
+function mcInit(){const NS='http://www.w3.org/2000/svg',svg=$('mc'),gs=$('mgs'),nm=$('mn'),sb=$('ms'),N=['المحرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'],G=[];
+for(let k=0;k<12;k++){const a=(-90+30*k)*Math.PI/180,x=190+120*Math.cos(a),y=170+120*Math.sin(a),g=document.createElementNS(NS,'g');g.setAttribute('class','mg');g.innerHTML=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle">${ar(k+1)}</text>`;gs.appendChild(g);G.push([g,x,y])}
+[10,11,0,6].forEach((m,k)=>T.push(setTimeout(()=>{G[m][0].classList.add('on');nm.textContent=N[m];sb.textContent='شهر حرام'},1500+k*2500)));
+T.push(setTimeout(()=>{const r=document.createElementNS(NS,'circle');r.setAttribute('class','rg');r.setAttribute('cx',G[6][1].toFixed(1));r.setAttribute('cy',G[6][2].toFixed(1));r.setAttribute('r','17');svg.appendChild(r);nm.textContent='رجب';sb.textContent='الرابع، وحده بين جمادى وشعبان'},10000))}
+function hlInit(){const c=$('hc'),d=$('hd'),t0=Date.now();T.push(setInterval(()=>{const t=((Date.now()-t0)%18000)/18000;c.setAttribute('cx',t<.5?190-130*2*t:320-130*(2*t-1));d.textContent='اليوم '+ar(1+Math.floor(t*29.5))},50))}
+function tlInit(){[[1000,0],[4000,1],[7000,2]].forEach(a=>T.push(setTimeout(()=>$('t'+a[1]).classList.add('on'),a[0])));T.push(setTimeout(()=>$('tp').style.strokeDashoffset=0,1000))}
+let T=[];
+function draw(back){T.forEach(clearTimeout);T=[];const s=S[i];st.className=s[0];st.innerHTML=s[1];if(s[2])s[2]();sh.style.background=s[0]=='dk'?'#0f2a24':'#f4efe3';
  if(back)st.querySelectorAll('.r').forEach(e=>e.classList.add('on'));$('bc').textContent=ar(i+1)+'/'+ar(S.length)}
 function nx(){const r=st.querySelector('.r:not(.on)');if(r){r.classList.add('on');return}if(i<S.length-1){i++;draw(0)}}
 function pv(){if(i>0){i--;draw(1)}}
