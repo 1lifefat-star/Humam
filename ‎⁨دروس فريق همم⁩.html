@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دروس فريق همم</title>
+<meta name="claude:search" content="موقع دروس إسلامية عربي لفريق همم بألوان البني والبيج. يحتوي درس شهر رجب والأشهر الحرم ودرس عن الصحابي أسامة بن زيد، ويُعرض كل درس مع رسوم توضيحية كشرائح كبيرة بملء الشاشة للبروجكتر، والضغط ينقل للشريحة التالية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5ebdd;--card:#fbf5ea;--ink:#3e2616;--mute:#7a5a44;--acc:#a0714a;--line:#e2d0b4;--on:#fbf5ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e140d;--card:#2b1d13;--ink:#f1e4d0;--mute:#c4a98c;--acc:#c9a27e;--line:#43301f;--on:#1e140d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1e140d;--card:#2b1d13;--ink:#f1e4d0;--mute:#c4a98c;--acc:#c9a27e;--line:#43301f;--on:#1e140d;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;line-height:1.9;font-size:17px}
+h1,h2,h3{font-family:Amiri,serif;margin:0;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:28px 20px 60px}
+.hero{text-align:center;padding:36px 0 24px}
+.hero .mark{font-family:Amiri,serif;font-size:56px;color:var(--acc);line-height:1}
+.hero h1{font-size:34px;margin-top:6px}
+.hero p{color:var(--mute);margin:6px 0 0}
+.lbl{color:var(--mute);font-size:14px;margin:22px 0 10px}
+.item{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:12px}
+.item b{font-family:Amiri,serif;font-size:22px;display:block}
+.item span{color:var(--mute);font-size:14px}
+.item.soon{opacity:.6;border-style:dashed}
+.stage{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(64px + env(safe-area-inset-top,0px)) 6vw calc(56px + env(safe-area-inset-bottom,0px));cursor:pointer;user-select:none;z-index:5;overflow:hidden}
+.stage.on{display:flex}
+.slide{width:100%;max-width:1400px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.slide .n{display:inline-grid;place-items:center;width:min(9vw,12vh,72px);height:min(9vw,12vh,72px);border-radius:50%;background:var(--acc);color:var(--on);font-weight:700;font-size:min(4.5vw,6vh,34px);margin-bottom:2vh}
+.slide h2{font-size:min(7vw,10vh,96px);color:var(--acc);margin-bottom:2.5vh}
+.slide h1{font-size:min(10vw,14vh,130px);color:var(--ink)}
+.slide p{margin:0 auto;font-size:min(4.6vw,5.6vh,52px);line-height:1.8;max-width:1200px}
+.slide .sub{color:var(--mute);font-size:min(4.6vw,5.6vh,48px);margin-top:2vh}
+.slide .mark{font-family:Amiri,serif;font-size:min(14vw,18vh,160px);color:var(--acc);line-height:1}
+.ayah{font-family:Amiri,serif;font-size:min(5vw,6.4vh,60px);color:var(--acc);border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:2vh 0;margin:3vh auto 0;max-width:1200px;line-height:1.9}
+.ayah small{font-size:.55em;color:var(--mute)}
+.tip{border-right:6px solid var(--acc);background:var(--card);padding:1.6vh 2vw;border-radius:14px;margin:3vh auto 0;font-size:min(3.8vw,4.6vh,42px);max-width:1100px}
+.pbar{position:absolute;top:0;left:0;right:0;height:calc(6px + env(safe-area-inset-top,0px))}
+.pbar i{display:block;height:6px;width:0;background:var(--acc);margin-top:env(safe-area-inset-top,0px);transition:width .3s}
+.ctl{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;left:16px;display:flex;justify-content:space-between;pointer-events:none}
+.ctl button,.nav button{pointer-events:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:8px 18px;font:inherit;font-size:16px;cursor:pointer}
+.nav{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:16px;left:16px;display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:16px;pointer-events:none}
+.end a{display:inline-block;background:var(--acc);color:var(--on);text-decoration:none;padding:12px 32px;border-radius:40px;font-weight:700;font-size:min(4vw,5vh,36px);margin-top:3vh}
+.ill{display:block;width:min(34vw,44vh);height:auto;flex:none;margin:0 auto}
+.slide.c{display:flex;flex-direction:column;align-items:center}
+.slide.c .ill{width:min(40vw,34vh);margin-bottom:3vh}
+.slide.r{display:flex;align-items:center;justify-content:center;gap:5vw}
+.slide.r .txt{flex:1;min-width:0}
+.slide.r .n{display:none}
+@media (max-aspect-ratio:1/1){.slide.r{flex-direction:column;gap:3vh}.ill{width:min(60vw,28vh)}.slide.r .txt{text-align:center}.slide.r .n{display:inline-grid}}
+@media (min-aspect-ratio:1/1){.slide.r .txt{text-align:right}.slide.r h2{font-size:min(5.4vw,9vh,84px)}.slide.r p{font-size:min(3.2vw,5vh,46px);margin:0}.slide.r .ayah,.slide.r .tip{margin-left:0;margin-right:0;font-size:min(3.2vw,4.6vh,44px)}}
+.lst{list-style:none;padding:0;margin:0;text-align:right}
+.lst li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1vh 1.6vw;margin-bottom:1.2vh;font-size:clamp(16px,min(3vw,4.2vh),40px);line-height:1.7}
+.lst li b{color:var(--acc)}
+.hint{color:var(--mute);font-size:clamp(14px,min(2vw,3vh),26px);margin-top:2vh}
+.ans{visibility:hidden}.ans.show{visibility:visible}
+.notes{display:none;position:absolute;left:16px;right:16px;bottom:calc(58px + env(safe-area-inset-bottom,0px));background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:10px 16px;font-size:16px;text-align:right;z-index:6;cursor:default}
+#tm{direction:ltr;color:var(--mute);font-size:16px;align-self:center}
+.itw{position:relative}
+.item.blk{background:#000;border-color:#2a2018;cursor:default}
+.item.blk b,.item.blk span{visibility:hidden}
+.lkb{position:absolute;left:14px;bottom:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);display:grid;place-items:center;padding:0;cursor:pointer}
+.lkb svg{width:20px;height:20px}
+.lkb.open{opacity:.5}
+.item.blk+.lkb{background:#000;border-color:#4a3a2c;color:#9a8068;opacity:1}
+#pm{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;align-items:center;justify-content:center}
+#pm.on{display:flex}
+.pbox{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px;width:240px;text-align:center}
+.pbox input{width:100%;margin-top:10px;text-align:center;letter-spacing:.5em;font-size:24px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;direction:ltr;font-family:inherit}
+#pe{font-size:14px;min-height:20px;margin-top:6px;color:#b5654f}
+.view{display:none}.view.on{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="view" id="v-home">
+  <div class="hero"><div class="mark">❖</div><h1>دروس فريق همم</h1></div>
+  <div class="lbl">الدروس</div>
+  <div id="list"></div>
+  <div class="item soon"><b>الدرس القادم</b><span>يُضاف هنا قريباً</span></div>
+</section>
+
+
+
+</div>
+<div class="stage" id="stage">
+  <div class="pbar"><i id="fill"></i></div>
+  <div class="ctl"><button id="bx">✕ خروج</button><span id="tm">00:00</span><button id="bn">ملاحظات</button><button id="bf">ملء الشاشة</button></div>
+  <div id="slide"></div>
+  <div class="notes" id="notes"></div>
+  <div class="nav"><button id="bp">› السابق</button><span id="cnt"></span><span>اضغط للانتقال للتالي</span></div>
+</div>
+<div id="pm"><div class="pbox"><div>أدخل كلمة السر</div><input id="pi" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="كلمة السر"><div id="pe"></div></div></div>
+<script>
+var L={
+rajab:{t:"شهر رجب والأشهر الحرم",p:["هل تعرف الأشهر الحرم؟",["أحفظها كلها","أعرف بعضها","أول مرة أسمع"]],n:["اقرأ الآية ببطء واسأل: من يحفظ أسماء الأشهر الحرم؟","وضّح أن الهلال هو بداية الشهر.","ارسم الأشهر الثلاثة المتتابعة وواحداً منفرداً.","اسأل: لماذا يحتاج الناس إلى أشهر أمن؟","ذكّرهم أن رجب بين جمادى وشعبان.","اربط بتغيير الأحكام حسب الأهواء اليوم.","وضّح أن الذنب في الزمن المعظّم أشد.","ركّز على أمثلة قريبة من حياتهم.","اطلب من كل واحد هدفاً صغيراً واحداً.","قلها بلطف دون تجريح أحد."],s:"تعظيم الزمان كما عظّمه الله",i:["grid","moon","chain","shield","star","path","scale","book","check","warn"],h:"moon",c:[
+["أربعة أشهر حرم","جعل الله من شهور السنة أربعة أشهر لها حرمة خاصة، وذكرها في كتابه.",'«مِنْهَا أَرْبَعَةٌ حُرُمٌ ۚ ذَٰلِكَ الدِّينُ الْقَيِّمُ فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ»<br><small>التوبة: ٣٦</small>'],
+["اثنا عشر شهراً","السنة الهجرية اثنا عشر شهراً قمرياً، يبدأ كل شهر برؤية الهلال ويكون تسعة وعشرين أو ثلاثين يوماً، وقد اختار الله منها أربعة جعلها حرماً."],
+["ما هي؟","ثلاثة متتابعة: ذو القعدة، وذو الحجة، والمحرّم. وواحد منفرد: رجب، وهو الذي بين جمادى وشعبان، كما جاء في الحديث الصحيح."],
+["لماذا سُميت حرماً؟","لأن العرب والمسلمين عظّموها فحرّم القتال فيها، فيأمن الناس ويسافرون للحج والعمرة والتجارة. فهي أشهر أمن وسلام."],
+["لماذا يُسمّى رجب «الفرد»؟","لأنه الشهر الوحيد المنفرد من الأربعة، تأتي الثلاثة الأخرى متصلة وهو وحده في موضعه من السنة."],
+["النسيء: تلاعب الجاهلية","كان أهل الجاهلية يؤخّرون حرمة شهر إلى شهر آخر ليستحلّوا القتال، فأبطل القرآن فعلهم.",'«إِنَّمَا النَّسِيءُ زِيَادَةٌ فِي الْكُفْرِ»<br><small>التوبة: ٣٧</small>',"لا نغيّر أحكام الله حسب أهوائنا."],
+["الظلم فيها أشد","قال تعالى «فلا تظلموا فيهن أنفسكم». المعصية في كل وقت سيئة، لكنها في الأشهر الحرم أعظم إثماً، كما أن الطاعة فيها أعظم قدراً."],
+["ماذا نفعل فيه؟","نعظّمه بما عظّمه الله به: نترك الظلم والذنوب، ونكثر من الطاعات التي شُرعت في كل وقت، كالصلاة والصيام المعتاد وقراءة القرآن وصلة الرحم."],
+["خطة عملية","اختر ثلاثة أهداف صغيرة تستمر عليها: ورد يومي من القرآن، وترك عادة سيئة واحدة، وصلة قريب أو صديق.",null,"أحب الأعمال إلى الله أدومها وإن قلّ."],
+["تنبيه مهم","لم يثبت بدليل صحيح تخصيص رجب بعبادة معيّنة أو صلاة أو احتفال، والأولى أن نتعبّد بما ورد لا بما اشتهر بين الناس.",null,"الخلاصة: عظّم الشهر بترك الظلم وكثرة الطاعة بلا ابتداع."]
+],f:["الأشهر الحرم أربعة: ذو القعدة وذو الحجة والمحرّم ورجب.","نعظّمها بترك الظلم وكثرة الطاعة.","لا نخصّص رجب بعبادة أو احتفال بلا دليل صحيح.","نبدأ بعادة طيبة صغيرة ونثبت عليها."],
+q:[["كم عدد الأشهر الحرم وما هي؟","أربعة: ذو القعدة وذو الحجة والمحرّم ورجب."],["أي الأشهر الحرم منفرد؟","رجب."],["ما حكم الظلم في الأشهر الحرم؟","هو أشد إثماً من غيرها."],["هل ثبت تخصيص رجب بعبادة معيّنة؟","لا، لم يثبت بدليل صحيح."],["ما العادة الطيبة التي ستبدأ بها هذا الشهر؟","سؤال مفتوح للنقاش."]]},
+usama:{t:"أسامة بن زيد",p:["من يعرف أسامة بن زيد؟",["أعرف قصته","سمعت اسمه فقط","لا أعرفه"]],n:["اسأل: من تعرفون من الصغار أحبّهم الناس؟","اربط بمن يُرفض في بداية طريقه ثم ينجح.","اذكر قربه من النبي ﷺ باختصار.","قف هنا قليلاً: هذا أهم درس في القصة.","اسأل: هل تتحمّل مسؤولية بعمرك؟","وضّح أن الثقة كانت لكفاءته لا مجاملة.","اذكر تواضع أبي بكر وهو الخليفة.","اربط النتيجة بالإعداد والتوكل.","لا تتوسع في تفاصيل الفتن.","اختم بسؤال شخصي للشباب."],s:"الشاب الذي قاد جيشاً فيه كبار الصحابة",i:["heart","grow","kaaba","bubble","flag","crowd","path","trophy","mountain","up"],h:"flag",c:[
+["الحِبّ ابن الحِبّ","أبوه زيد بن حارثة الذي تبنّاه النبي ﷺ، وأمّه أم أيمن حاضنة النبي ﷺ. أحبّه النبي ﷺ حباً شديداً ولُقّب بـ «الحِبّ ابن الحِبّ»."],
+["صغير لكن طموح","تذكر كتب السيرة أنه رُدّ يوم أُحد لصغر سنّه، فلم يتراجع، وشارك في غزوات بعدها وهو في سنّ الشباب."],
+["قريب من النبي ﷺ","كان النبي ﷺ يُردفه خلفه على الراحلة، ويوم فتح مكة دخل الكعبة ومعه أسامة وبلال وعثمان بن طلحة."],
+["درس لا يُنسى","في إحدى السرايا طارد رجلاً فلما أدركه قال «لا إله إلا الله» فقتله أسامة. أنكر عليه النبي ﷺ ذلك إنكاراً شديداً، حتى تمنّى أنه لم يكن أسلم قبل ذلك اليوم.",null,"نحكم بالظاهر، والسرائر إلى الله."],
+["قائد وهو شاب","في مرض وفاة النبي ﷺ أمّره على جيش متجه إلى أطراف الشام، وفيه كبار الصحابة، وكان عمره نحو ثمانية عشر عاماً."],
+["اعتراض وثقة","انتقد بعض الناس تأميره لصغر سنّه، فبيّن النبي ﷺ أنه جدير بالإمارة كما كان أبوه جديراً بها من قبل."],
+["الصدّيق ينفّذ","بعد وفاة النبي ﷺ أصرّ أبو بكر على إنفاذ الجيش. وخرج يمشي مودّعاً أسامة وهو راكب، وقال: «وما عليّ أن تغبرّ قدماي ساعة في سبيل الله»."],
+["عودة منتصرة","مضى الجيش في مهمته ثم رجع سالماً غانماً بعد نحو أربعين يوماً.",null,"الثقة بالشباب مع الإعداد تصنع النتائج."],
+["ثابت في الفتن","عاش بعد النبي ﷺ سنوات طويلة، وعُرف بمحبة الناس له واعتزاله القتال في الفتن بين المسلمين."],
+["رسالة للشباب","الشاب الجاد قد يحمل مسؤولية كبيرة إذا أحسن الاستعداد، وعليه أن يتعلم ويتواضع ويتحمّل نتيجة قراره.",null,"اسأل نفسك: ما المسؤولية التي أقدر أتحمّلها اليوم؟"]
+],f:["الصغر لا يمنع الطموح وتحمّل المسؤولية.","نحكم بالظاهر ولا نتّهم النيّات.","الثقة بالشباب تقوم على الكفاءة والاستعداد.","الوفاء بالعهد وتنفيذ وصية القائد مهما كانت صعبة.","التواضع من الكبير للصغير قوة لا ضعف."],
+q:[["من أبو أسامة ومن أمه؟","زيد بن حارثة، وأم أيمن."],["كم كان عمره حين أمّره النبي ﷺ؟","نحو ثمانية عشر عاماً."],["ماذا أنكر النبي ﷺ على أسامة؟","قتله من قال «لا إله إلا الله»."],["ماذا فعل أبو بكر عند خروج الجيش؟","أصرّ على إنفاذه ومشى مودّعاً أسامة."],["ما المسؤولية التي تقدر تتحمّلها اليوم؟","سؤال مفتوح للنقاش."]]},
+bilal:{t:"بلال بن رباح",s:"من عبد مستضعف إلى أول مؤذّن في الإسلام",i:["crowd","mountain","heart","minaret","kaaba","star","path"],h:"minaret",p:["من يعرف قصة بلال بن رباح؟",["أعرفها جيداً","سمعت اسمه فقط","لا أعرفه"]],n:["اسأل: هل القيمة بالمال أم بالتقوى؟","صف الموقف بهدوء دون مبالغة في التعذيب.","أبرز موقف أبي بكر كأخ وصديق.","اسأل: من يقلّد صوت الأذان؟","اربط بين مكان العذاب ومكان الأذان.","اسأل: ما عملك الصغير الذي تداوم عليه؟","اختم بحبه للنبي ﷺ وصدق وفائه."],c:[
+["من هو بلال؟","كان عبداً حبشياً في مكة عند أمية بن خلف، وأسلم مبكراً، فلم ينفعه نسبه ولا ماله، وإنما رفعه إيمانه.",'«إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْ»<br><small>الحجرات: ١٣</small>'],
+["الصبر تحت التعذيب","كان سيّده يُخرجه إلى رمضاء مكة ويضع صخرة كبيرة على صدره ليتخلّى عن دينه، وهو يقول «أحدٌ أحد»."],
+["الصدّيق يشتريه","اشتراه أبو بكر الصديق رضي الله عنه وأعتقه لله، فصار حراً."],
+["أول مؤذّن","بعد رؤيا عبد الله بن زيد في الأذان، أمر النبي ﷺ بلالاً أن يؤذّن لأن صوته أندى، فصار أول مؤذّن في الإسلام."],
+["على ظهر الكعبة","يوم فتح مكة صعد بلال على الكعبة وأذّن، فارتفع صوت التوحيد في البلد الذي عُذّب فيه."],
+["عمل صغير ثابت","سأله النبي ﷺ عن أرجى عمل عمله، وأخبره أنه سمع دفّ نعليه أمامه في الجنة. فقال بلال إنه لا يتوضأ إلا صلّى بعد وضوئه ما كُتب له.",null,"القليل الدائم يرفع صاحبه."],
+["الوفاء والحزن","بعد وفاة النبي ﷺ اشتد حزنه فترك الأذان وانتقل إلى الشام، وبقي وفياً لحبّه الكبير للنبي ﷺ."]
+],f:["القيمة بالتقوى لا بالنسب أو المال.","الثبات على الحق ولو اشتد الأذى.","الأعمال الصغيرة الدائمة قد ترفع صاحبها.","الأخوّة في الله: أبو بكر يشتري ويعتق."],
+q:[["من الذي اشترى بلالاً وأعتقه؟","أبو بكر الصديق."],["ماذا كان يردّد بلال تحت التعذيب؟","«أحدٌ أحد»."],["لماذا اختاره النبي ﷺ للأذان؟","لأن صوته أندى."],["ما العمل الصغير الذي كان يحافظ عليه؟","الصلاة بعد كل وضوء."],["ما الموقف الذي ثبتَّ عليه رغم صعوبته؟","سؤال مفتوح للنقاش."]]},
+shaban:{t:"شهر شعبان",s:"التدرّب على الطاعة قبل رمضان",i:["path","moon","up","check","chain","book","warn"],h:"moon",p:["هل تصوم في شعبان؟",["دائماً","أحياناً","لم أجرّب"]],n:["اسأل: ما الشهر الذي قبل رمضان؟","اذكر أن هذا هديه ﷺ لا اجتهاداً شخصياً.","اربط بسؤال أسامة رضي الله عنه من درسنا السابق.","شجّع التدرّج وعدم الإرهاق.","وضّح أن القضاء قبل رمضان أولى.","اطلب من كل واحد خطة بسيطة لرمضان.","قلها بلطف دون تشدد."],c:[
+["بين رجب ورمضان","شعبان شهر يغفل عنه كثير من الناس بين شهرين عظيمين، وهو فرصة للتدرّب على الطاعة قبل رمضان."],
+["هدي النبي ﷺ","كان النبي ﷺ يكثر من الصيام في شعبان، ولم تره عائشة رضي الله عنها يكمل صيام شهر كاملاً إلا رمضان."],
+["لماذا يكثر الصيام فيه؟","سأل أسامة بن زيد النبي ﷺ عن ذلك، فأجابه:",'«ذلك شهر يغفل الناس عنه بين رجب ورمضان، وهو شهر تُرفع فيه الأعمال إلى ربّ العالمين، فأحبّ أن يُرفع عملي وأنا صائم»<br><small>رواه النسائي</small>'],
+["كيف نصوم؟","نصوم بقدر طاقتنا دون إرهاق، مثل الاثنين والخميس أو أيام متفرقة، ونتدرّج.",null,"لا نقدّم رمضان بصيام يوم أو يومين إلا من كانت له عادة تصادف ذلك."],
+["قضاء ما فات","كانت عائشة رضي الله عنها تؤخّر قضاء ما عليها من رمضان إلى شعبان. فمن عليه أيام فليقضها قبل أن يأتي رمضان الجديد."],
+["تهيئة النفس","نقرأ من القرآن يومياً، ونصلح علاقاتنا، ونتعلّم أحكام الصيام، ونضع خطة بسيطة لرمضان."],
+["تنبيه مهم","لم يثبت تخصيص ليلة النصف من شعبان بصلاة معيّنة ولا يومها بصيام مخصوص، والأولى أن نلتزم بالهدي الثابت.",null,"الخلاصة: صيام معتدل ودائم وقلب مهيّأ لرمضان."]
+],f:["شعبان فرصة للتدرّب قبل رمضان.","نصوم بقدر الطاقة وبالتدرّج.","نقضي ما علينا من أيام قبل رمضان.","لا نخصّص ليلة أو يوماً بعبادة بلا دليل صحيح."],
+q:[["ما الشهر الذي بين رجب ورمضان؟","شعبان."],["ماذا كان يفعل النبي ﷺ في شعبان؟","يكثر من الصيام."],["لماذا كان يحب الصيام فيه؟","لأنه شهر تُرفع فيه الأعمال إلى الله."],["من الصحابي الذي سأله عن ذلك؟","أسامة بن زيد."],["ماذا ستفعل هذا الشهر استعداداً لرمضان؟","سؤال مفتوح للنقاش."]]},
+musab:{t:"مصعب بن عمير",s:"فتى مكة المترف الذي صار أول سفير في الإسلام",i:["star","book","chain","path","crowd","flag","shield"],h:"flag",p:["من يعرف مصعب بن عمير؟",["أعرف قصته","سمعت اسمه فقط","لا أعرفه"]],n:["اسأل: ماذا يترك الشاب لأجل هدفه؟","اذكر دار الأرقم كمكان التعلّم السري.","وضّح أنه اختار دينه على راحته.","هو أول سفير وهو شاب.","أبرز أثر العلم والأخلاق في الدعوة.","اذكر ثباته وهو يحمل اللواء.","وقفة هادئة عند الكفن."],c:[
+["فتى مكة المدلّل","وُلد في أسرة غنية بمكة، وكان من أنعم أهلها عيشاً وأحسنهم لباساً، يُضرب المثل بأناقته وعطره."],
+["يُسلم سراً","سمع القرآن فأسلم، وكان يلتقي النبي ﷺ في دار الأرقم، وأخفى إسلامه خوفاً من أهله."],
+["اختار دينه","علم أهله بإسلامه فضيّقوا عليه وحبسوه ومنعوا عنه نعيم البيت، فصبر ثم هاجر إلى الحبشة."],
+["أول سفير","بعد بيعة العقبة الأولى أرسله النبي ﷺ إلى المدينة يعلّم أهلها القرآن والدين، فكان أول مبعوث في الإسلام."],
+["على يديه أسلم كبار","أسلم على يده سعد بن معاذ وأسيد بن حضير، فأسلم بإسلامهما قومهما، ولم تبقَ دار في المدينة إلا وفيها مسلمون."],
+["حامل اللواء","حمل راية المسلمين يوم بدر ثم يوم أُحد، فلما قُطعت يده حمل اللواء بالأخرى وثبت حتى استُشهد."],
+["كفنٌ لا يكفي","قال خباب: لم نجد له إلا بردة إن غطّينا رأسه بدت رجلاه، وإن غطّينا رجليه بدا رأسه. فأمر النبي ﷺ بتغطية رأسه وجعل على رجليه شيئاً من الإذخر.",'«مِّنَ الْمُؤْمِنِينَ رِجَالٌ صَدَقُوا مَا عَاهَدُوا اللَّهَ عَلَيْهِ»<br><small>الأحزاب: ٢٣</small>']
+],f:["الهمّة لا تحتاج راحة ولا مالاً بل صدقاً وتضحية.","العلم والأخلاق أقوى أثراً في الدعوة من الجدال.","من ترك النعيم لله بنى مجداً أبقى منه.","الشاب قادر على أن يكون قدوة وسفيراً."],
+q:[["أين كان يلتقي النبي ﷺ بالمسلمين الأوائل؟","في دار الأرقم."],["إلى أين أرسله النبي ﷺ سفيراً؟","إلى المدينة."],["من أبرز من أسلم على يديه؟","سعد بن معاذ وأسيد بن حضير."],["في أي غزوتين حمل اللواء؟","بدر وأُحد."],["ما الشيء الذي تتركه لأجل هدفك الكبير؟","سؤال مفتوح للنقاش."]]},
+zaid:{t:"زيد بن ثابت",s:"الفتى الذي حفظ القرآن وجمعه",i:["heart","scale","book","bubble","chain","star","up"],h:"book",p:["من يعرف زيد بن ثابت؟",["أعرف قصته","سمعت اسمه فقط","لا أعرفه"]],n:["اسأل: ما الذي يميّز الصغير المجتهد؟","وضّح أن الصغر لم يكن عائقاً أمام العلم.","اذكر أن النبي ﷺ أعطاه مهمة تناسب موهبته.","اربط بين الأمانة والكتابة.","هذا أهم موقف في القصة.","اذكر عمل اللجنة بإيجاز.","اختم بقيمة احترام العلماء."],c:[
+["فتى من الأنصار","وُلد في المدينة، وقدم النبي ﷺ إليها وهو في نحو الحادية عشرة، وكان قد حفظ شيئاً من القرآن في صغره."],
+["رُدّ لصغر سنّه","أراد المشاركة في الجهاد مع الصغار فردّه النبي ﷺ لصغر سنّه، فعاد إلى طلب العلم بجدّ.",null,"إذا أُغلق باب فلا تيأس، فهناك أبواب أخرى."],
+["يتعلّم لغة جديدة","طلب منه النبي ﷺ أن يتعلّم كتابة اليهود ليقرأ الرسائل، فتعلّمها في وقت قصير."],
+["كاتب الوحي","كان من أبرز من يكتبون الوحي للنبي ﷺ، فجمع الحفظ والأمانة والكتابة."],
+["جمع القرآن","بعد معركة اليمامة اقترح عمر جمع القرآن، فاختار أبو بكر زيداً وقال له إنه شاب عاقل لا يتّهمونه. فقبل بعد تردّد لعِظم الأمانة."],
+["مصحف عثمان","في خلافة عثمان ترأّس زيد لجنة نسخت المصحف في نسخ، فوُحّدت القراءة وانتشر القرآن."],
+["تقدير العلماء","أمسك ابن عباس بركاب زيد تقديراً لعلمه، فتعلّم الشباب أن العلم يُرفع صاحبه ويُحترم."]
+],f:["الصغر لا يمنع طلب العلم.","الأمانة والعلم يجعلان الشاب أهلاً للمسؤولية.","المهمة الكبيرة تحتاج تأنّياً وتثبّتاً.","نحترم العلماء ونقدّرهم."],
+q:[["كم كان عمر زيد حين قدم النبي ﷺ المدينة؟","نحو إحدى عشرة سنة."],["ماذا طلب منه النبي ﷺ أن يتعلّم؟","كتابة اليهود."],["من الذي اقترح جمع القرآن؟","عمر بن الخطاب."],["من كلّفه بالجمع؟","أبو بكر الصديق."],["ما المهارة التي تريد أن تتقنها اليوم؟","سؤال مفتوح للنقاش."]]},
+khalid:{t:"خالد بن الوليد",s:"سيف الله المسلول",i:["flag","path","mountain","shield","trophy","scale","heart"],h:"shield",p:["من يعرف خالد بن الوليد؟",["أعرف قصته","سمعت اسمه فقط","لا أعرفه"]],n:["اسأل: هل يمكن أن يتغيّر الإنسان؟","وضّح أن الهداية بيد الله.","اذكر الشجاعة في مؤتة باختصار.","اذكر لقبه وسببه.","لا تتوسّع في تفاصيل المعارك.","ركّز على الإخلاص لله لا للمنصب.","اختم بحرصه على الشهادة."],c:[
+["قائد قبل الإسلام","كان من فرسان قريش، وقاد خيل المشركين يوم أُحد، وكان ماهراً في الحرب."],
+["يُسلم عن قناعة","بعد صلح الحديبية رأى الحق فأسلم، وقدم إلى المدينة، وفرح النبي ﷺ بإسلامه."],
+["مؤتة: يحمل الراية","في غزوة مؤتة قُتل القادة الثلاثة، فأخذ الراية بعد اختيار المسلمين له، وتمكّن من إنقاذ الجيش بحكمته."],
+["سيف الله","سمّاه النبي ﷺ «سيف الله»، فكان لقبه الذي عُرف به."],
+["قائد بعد النبي ﷺ","شارك في حروب الردّة، ثم الشام والعراق، وقاد المسلمين في معارك كبيرة كاليرموك."],
+["العزل والرضا","عزله عمر عن قيادة الجيش لئلا يفتتن الناس بالقائد، فقبل خالد وأكمل جندياً، وقال إنه يقاتل لله لا لعمر.",null,"الإخلاص أن يبقى عملك لله ولو تغيّر منصبك."],
+["نهاية مؤثرة","مات على فراشه رضي الله عنه، وكان يتمنّى الشهادة، وقد ترك أثراً كبيراً في التاريخ."]
+],f:["الإسلام يفتح باب التوبة لكل أحد.","الموهبة تنفع إذا وُجّهت لله.","الإخلاص يعني قبول التغيير في المنصب.","القائد الحقيقي يخدم هدفاً أكبر منه."],
+q:[["في أي غزوة قاد خالد قريشاً قبل إسلامه؟","أُحد."],["ما لقبه الذي سمّاه به النبي ﷺ؟","سيف الله."],["في أي غزوة أخذ الراية بعد القادة؟","مؤتة."],["لماذا عزله عمر؟","لئلا يفتتن الناس بالقائد."],["كيف تتعامل إذا فقدت موقعاً تحبه؟","سؤال مفتوح للنقاش."]]}
+};
+var $=function(i){return document.getElementById(i)};
+var I={
+minaret:'<path d="M60 6l12 20H48z" fill="var(--acc)"/><rect x="50" y="26" width="20" height="72" fill="var(--line)"/><path d="M40 56h40M50 98h-8v10h36V98h-8"/>',
+kaaba:'<path d="M16 36l44-14 44 14v70H16z" fill="var(--line)"/><path d="M16 56h88"/><rect x="48" y="72" width="24" height="34" rx="3" fill="var(--acc)"/>',
+trophy:'<path d="M38 14h44v30c0 16-10 26-22 26S38 60 38 44z" fill="var(--acc)"/><path d="M38 24H16c0 18 8 26 22 26M82 24h22c0 18-8 26-22 26M60 70v22M40 106h40M46 92h28"/>',
+mountain:'<path d="M8 104L46 40l22 34 14-20 30 50z" fill="var(--line)"/><path d="M36 58l10-18 10 16"/>',
+star:'<path d="M60 10l15 32 35 4-26 24 7 35-31-17-31 17 7-35L10 46l35-4z" fill="var(--acc)" stroke="none"/>',
+question:'<circle cx="60" cy="60" r="48" fill="var(--line)"/><path d="M44 46c0-10 7-16 16-16s16 6 16 15c0 14-16 14-16 28"/><circle cx="60" cy="90" r="3" fill="var(--acc)"/>',
+check:'<circle cx="60" cy="60" r="48" fill="var(--line)"/><path d="M38 62l16 16 30-34"/>',
+bulb:'<path d="M60 12c-20 0-34 14-34 32 0 12 6 18 12 26 3 4 4 8 4 14h36c0-6 1-10 4-14 6-8 12-14 12-26 0-18-14-32-34-32z" fill="var(--line)"/><path d="M46 92h28M50 104h20"/>',
+moon:'<path d="M78 14a44 44 0 1 0 28 72A36 36 0 0 1 78 14z" fill="var(--acc)" stroke="none"/><path d="M96 28l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--acc)" stroke="none"/>',
+grid:'<rect x="14" y="14" width="40" height="40" rx="8"/><rect x="66" y="14" width="40" height="40" rx="8"/><rect x="14" y="66" width="40" height="40" rx="8"/><rect x="66" y="66" width="40" height="40" rx="8" fill="var(--acc)"/>',
+chain:'<circle cx="16" cy="60" r="11"/><circle cx="46" cy="60" r="11"/><circle cx="76" cy="60" r="11"/><path d="M27 60h8M57 60h8"/><circle cx="108" cy="60" r="9" fill="var(--acc)"/>',
+shield:'<path d="M60 8l42 15v31c0 30-19 48-42 58C37 102 18 84 18 54V23z" fill="var(--line)"/><path d="M40 58l15 15 26-31"/>',
+scale:'<path d="M60 18v84M36 102h48M22 38l76-12"/><path d="M22 38l-13 30h26zM98 26L85 56h26z" fill="var(--line)"/>',
+book:'<path d="M60 34C47 22 28 22 12 27v62c16-5 35-5 48 7 13-12 32-12 48-7V27C92 22 73 22 60 34z" fill="var(--line)"/><path d="M60 34v62"/>',
+warn:'<path d="M60 12l52 92H8z" fill="var(--line)"/><path d="M60 44v30"/><circle cx="60" cy="88" r="3" fill="var(--acc)"/>',
+heart:'<path d="M60 106C16 74 10 44 28 28c13-11 28-4 32 9 4-13 19-20 32-9 18 16 12 46-32 78z" fill="var(--acc)" stroke="none"/>',
+grow:'<rect x="12" y="82" width="26" height="26" rx="4" fill="var(--line)"/><rect x="44" y="62" width="26" height="46" rx="4" fill="var(--line)"/><rect x="76" y="40" width="26" height="68" rx="4" fill="var(--acc)"/><circle cx="89" cy="22" r="9"/>',
+bubble:'<path d="M12 20h96v58H54L32 100V78H12z" fill="var(--line)"/><path d="M38 50l15 15 28-30"/>',
+flag:'<path d="M32 12v98"/><path d="M32 18h64l-15 22 15 22H32z" fill="var(--acc)"/>',
+crowd:'<circle cx="60" cy="34" r="14" fill="var(--acc)" stroke="none"/><path d="M34 104c0-24 11-38 26-38s26 14 26 38z" fill="var(--acc)" stroke="none"/><circle cx="22" cy="58" r="9" fill="var(--line)"/><circle cx="98" cy="58" r="9" fill="var(--line)"/><path d="M6 100c0-16 7-26 16-26M114 100c0-16-7-26-16-26"/>',
+path:'<path d="M18 108C18 70 100 82 100 40" stroke-dasharray="9 9"/><circle cx="18" cy="108" r="7" fill="var(--acc)"/><path d="M100 40V12M100 12h16l-4 7 4 7h-16"/>',
+up:'<path d="M60 108V30M32 56l28-28 28 28"/><path d="M96 18l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="var(--acc)" stroke="none"/>'};
+function ic(k){return '<svg class="ill" viewBox="0 0 120 120" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>'}
+var cur=null,idx=0,slides=[];
+function build(d){
+  var o=[],mk=function(h,n,r){o.push({h:h,n:n||""})};
+  var li=function(a){return a.map(function(x){return '<li>'+x+'</li>'}).join('')};
+  mk('<div class="slide c">'+ic(d.h)+'<h1>'+d.t+'</h1><div class="sub">'+d.s+'</div></div>',"رحّب بهم وقدّم عنوان الدرس.");
+  if(d.p)mk('<div class="slide r">'+ic("question")+'<div class="txt"><h2>تصويت سريع</h2><p>'+d.p[0]+'</p><ul class="lst" style="margin-top:2vh">'+li(d.p[1])+'</ul><div class="hint">ارفعوا أيديكم</div></div></div>',"اطلب رفع الأيدي لكل خيار وعلّق على النتيجة بلطف، ثم ابدأ.");
+  d.c.forEach(function(x,i){mk('<div class="slide r">'+ic(d.i[i])+'<div class="txt"><span class="n">'+(i+1)+'</span><h2>'+x[0]+'</h2><p>'+x[1]+'</p>'+(x[2]?'<div class="ayah">'+x[2]+'</div>':'')+(x[3]?'<div class="tip">'+x[3]+'</div>':'')+'</div></div>',(d.n||[])[i])});
+  mk('<div class="slide r">'+ic("bulb")+'<div class="txt"><h2>فوائد الدرس</h2><ul class="lst">'+li(d.f)+'</ul></div></div>',"لخّص الفوائد ثم ابدأ الأسئلة.");
+  d.q.forEach(function(x,i){mk('<div class="slide r">'+ic("question")+'<div class="txt"><span class="n">'+(i+1)+'</span><h2>سؤال '+(i+1)+'</h2><p>'+x[0]+'</p><div class="ans tip"><b>الإجابة:</b> '+x[1]+'</div><div class="hint">اضغط لإظهار الجواب</div></div></div>',"أعطهم وقتاً للتفكير قبل إظهار الجواب.")});
+  mk('<div class="slide c">'+ic(d.h)+'<h2>جزاكم الله خيراً</h2><div class="end"><a href="#" id="back">العودة للدروس</a></div></div>',"اختم بالدعاء.");
+  return o;
+}
+var showN=false,t0=0,tmr=null;
+function tick(){var x=Math.floor((Date.now()-t0)/1000);$("tm").textContent=("0"+Math.floor(x/60)).slice(-2)+":"+("0"+x%60).slice(-2)}
+function note(){var n=$("notes");n.style.display=showN?"block":"none";n.textContent="ملاحظة للمقدّم: "+(slides[idx].n||"—")}
+function show(){
+  $("slide").innerHTML=slides[idx].h;
+  $("cnt").textContent=(idx+1)+" / "+slides.length;
+  $("fill").style.width=((idx+1)/slides.length*100)+"%";
+  $("bp").style.visibility=idx?"visible":"hidden";
+  note();
+}
+function go(n){if(n<0||n>=slides.length)return;idx=n;show()}
+function nxt(){
+  var a=document.querySelector("#slide .ans:not(.show)");
+  if(a){a.classList.add("show");var h=document.querySelector("#slide .hint");if(h)h.style.visibility="hidden";return}
+  go(idx+1);
+}
+function home(){$("list").innerHTML=Object.keys(L).map(function(k){var d=L[k],u=getU(k);
+  return '<div class="itw">'+(u?'<a class="item" href="#'+k+'"><b>'+d.t+'</b><span>'+d.s+'</span></a>':'<div class="item blk"><b>&nbsp;</b><span>&nbsp;</span></div>')+'<button class="lkb'+(u?' open':'')+'" data-k="'+k+'" aria-label="قفل">'+(u?LO:LC)+'</button></div>'}).join("")}
+function render(){
+  var h=(location.hash||"#").slice(1),d=L[h];
+  if(d&&!getU(h)){location.hash="";return}
+  $("v-home").classList.toggle("on",!d);
+  $("stage").classList.toggle("on",!!d);
+  document.body.style.overflow=d?"hidden":"";
+  clearInterval(tmr);
+  if(d){cur=h;slides=build(d);idx=0;showN=false;t0=Date.now();tick();tmr=setInterval(tick,1000);show()}
+  else if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});
+}
+var PH=2088469262,mem={},pend=null;
+var LC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+var LO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-1.5"/></svg>';
+function hs(x){var h=5381;for(var i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))|0;return h}
+function getU(k){if(k in mem)return mem[k];try{return localStorage.getItem("humam_open_"+k)==="1"}catch(e){return false}}
+function setU(k,v){mem[k]=v;try{if(v)localStorage.setItem("humam_open_"+k,"1");else localStorage.removeItem("humam_open_"+k)}catch(e){}}
+function closeP(){$("pm").classList.remove("on");$("pi").value="";$("pe").textContent="";pend=null}
+$("pm").onclick=function(e){if(e.target===this)closeP()};
+$("pi").oninput=function(){
+  var v=this.value;if(v.length<4)return;
+  if(hs(v)===PH){var k=pend;closeP();setU(k,true);home()}
+  else{$("pe").textContent="كلمة السر غير صحيحة";this.value=""}
+};
+$("list").onclick=function(e){
+  var b=e.target.closest(".lkb");if(!b)return;
+  var k=b.getAttribute("data-k");
+  if(getU(k)){setU(k,false);home()}
+  else{pend=k;$("pm").classList.add("on");$("pi").focus()}
+};
+$("stage").addEventListener("click",function(e){
+  if(e.target.closest("a,button,#notes"))return;
+  nxt();
+});
+$("bp").onclick=function(e){e.stopPropagation();go(idx-1)};
+$("bx").onclick=function(e){e.stopPropagation();location.hash=""};
+$("bn").onclick=function(e){e.stopPropagation();showN=!showN;note()};
+$("bf").onclick=function(e){e.stopPropagation();try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(err){}};
+addEventListener("keydown",function(e){
+  if(!$("stage").classList.contains("on"))return;
+  if(["ArrowLeft","PageDown"," ","Enter"].indexOf(e.key)>-1){e.preventDefault();nxt()}
+  if(["ArrowRight","PageUp","Backspace"].indexOf(e.key)>-1){e.preventDefault();go(idx-1)}
+  if(e.key==="n"||e.key==="N"){showN=!showN;note()}
+  if(e.key==="Escape")location.hash="";
+});
+addEventListener("hashchange",render);home();render();
+</script>
+</body>
+</html>
